@@ -1,0 +1,24 @@
+# Functional dependencies and keys
+A functional dependency is a constraint X -> Y saying that two rows with the same value of X must have the same value of Y. For example, in Student(RollNo, Name, Branch) the dependency RollNo -> Name holds because a roll number identifies one student.
+A superkey is a set of attributes that uniquely identifies every row of a relation. A candidate key is a minimal superkey: removing any attribute from it breaks uniqueness. The primary key is the candidate key chosen by the designer.
+A prime attribute is an attribute that belongs to at least one candidate key. A non-prime attribute does not appear in any candidate key.
+Armstrong's axioms are reflexivity, augmentation and transitivity. They are sound and complete for deriving every functional dependency implied by a given set. The closure of an attribute set X, written X+, is the set of all attributes functionally determined by X.
+===
+# First and second normal form
+Normalization is the process of decomposing relations to remove redundancy and update, insert and delete anomalies.
+First normal form (1NF) requires every attribute to hold atomic values, with no repeating groups or lists inside a cell.
+Second normal form (2NF) requires 1NF and no partial dependency. A partial dependency is a dependency where a non-prime attribute depends on only part of a composite candidate key.
+Example: in Enrolment(StudentId, CourseId, StudentName, Grade) with key (StudentId, CourseId), StudentId -> StudentName is a partial dependency. Decompose into Student(StudentId, StudentName) and Enrolment(StudentId, CourseId, Grade).
+===
+# Third normal form and BCNF
+Third normal form (3NF) requires 2NF and no transitive dependency of a non-prime attribute on a key. For every dependency X -> A, either X is a superkey or A is a prime attribute.
+Boyce-Codd normal form (BCNF) is stricter: for every non-trivial dependency X -> Y, X must be a superkey. BCNF removes the exception that 3NF allows for prime attributes.
+Example: R(Student, Subject, Teacher) with Teacher -> Subject. The candidate key is (Student, Subject). The relation is in 3NF because Subject is prime, but it violates BCNF because Teacher is not a superkey.
+A lossless decomposition is a decomposition where joining the parts gives back exactly the original relation. BCNF decomposition is always lossless but may not preserve every dependency. 3NF synthesis is always lossless and dependency preserving.
+===
+# Indexing with B-trees and B+ trees
+An index is a data structure that speeds up lookups on a search key at the cost of extra storage and slower writes.
+A B-tree is a balanced search tree where keys and record pointers can be stored in any node. A B+ tree is a variant where records are stored only in the leaf nodes and the leaves are linked in a list.
+Because internal nodes of a B+ tree hold only keys, more keys fit in one disk page, so the tree is shallower and needs fewer disk reads. Range queries walk the linked leaves without going back up the tree.
+The order of a B+ tree is the maximum number of children of an internal node. Every node except the root must be at least half full, which keeps the tree balanced after inserts and deletes.
+A dense index has an entry for every search-key value, while a sparse index has entries for only some values and needs the file to be sorted on the key.

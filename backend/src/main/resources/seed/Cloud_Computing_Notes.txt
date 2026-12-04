@@ -1,0 +1,15 @@
+# Cloud computing basics
+Cloud computing is the on-demand delivery of computing resources over the internet with pay-as-you-go pricing.
+The five essential characteristics from NIST are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.
+Elasticity is the ability to add or remove resources automatically as load changes. Scalability is the ability of a system to handle more load by adding resources.
+===
+# Service models
+Infrastructure as a Service (IaaS) provides virtual machines, storage and networks; the customer manages the operating system and applications. Amazon EC2 is an example.
+Platform as a Service (PaaS) provides a managed runtime where the customer deploys code and the provider runs the servers. Google App Engine is an example.
+Software as a Service (SaaS) is complete software delivered over the web, such as Gmail. The provider manages everything.
+Serverless computing is a model where functions run on demand and the provider handles all scaling; billing is per invocation.
+===
+# Deployment models and virtualisation
+A public cloud is owned by a provider and shared by many customers. A private cloud is used by one organisation only. A hybrid cloud combines public and private clouds with data and apps moving between them.
+A hypervisor is software that creates and runs virtual machines. A type 1 hypervisor runs directly on hardware, while a type 2 hypervisor runs on top of a host operating system.
+A container is a lightweight package of an application and its dependencies that shares the host kernel, which makes it faster to start than a virtual machine.

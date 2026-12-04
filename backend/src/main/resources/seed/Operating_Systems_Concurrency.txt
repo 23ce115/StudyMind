@@ -1,0 +1,16 @@
+# Processes, threads and race conditions
+A process is a program in execution with its own address space. A thread is a unit of execution inside a process that shares the process's memory with other threads.
+A race condition is a situation where the result depends on the timing of threads that access shared data without synchronisation.
+A critical section is a piece of code that accesses shared data and must not be executed by more than one thread at a time. A correct solution needs mutual exclusion, progress and bounded waiting.
+===
+# Semaphores and mutexes
+A semaphore is an integer variable accessed only through the atomic operations wait (P) and signal (V). A counting semaphore tracks how many units of a resource are free, while a binary semaphore only takes the values 0 and 1.
+A mutex is a lock that has an owner: only the thread that locked it may unlock it. Semaphores have no owner, so any thread may signal them.
+The producer-consumer problem uses three semaphores: mutex for the buffer, empty for free slots and full for filled slots. A monitor is a language construct that bundles shared data with the procedures that access it and allows only one active thread inside.
+===
+# Deadlocks
+A deadlock is a state where a set of processes are each waiting for a resource held by another process in the set, so none can continue.
+The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. All four must hold at the same time for a deadlock to occur.
+Deadlock prevention breaks one of the four conditions by design, for example by ordering resources to stop circular wait. Deadlock avoidance checks every request and grants it only if the system stays in a safe state.
+The Banker's algorithm is the classic avoidance algorithm: it uses Max, Allocation and Need matrices to find a safe sequence. Deadlock detection lets requests through, builds a wait-for graph, and recovers by killing or rolling back a process when it finds a cycle.
+Starvation is a situation where a process waits indefinitely because others are always chosen first. Aging gradually raises the priority of waiting processes to prevent it.
