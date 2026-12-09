@@ -667,3 +667,28 @@ a.btn.auth-submit { text-decoration: none; }
 .hero p.muted { color: rgba(255, 255, 255, 0.82); }
 .settings p a { color: var(--accent); }
 .btn.ghost.danger { color: var(--red); }
+
+/* ---------- profile menu (top-right avatar) ---------- */
+.avatar-btn { cursor: pointer; padding: 0; transition: transform .15s var(--ease), box-shadow .2s; }
+.avatar-btn:hover, .avatar-btn[aria-expanded="true"] { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.avatar-btn:active { transform: scale(.94); }
+.profile-menu { width: 290px; padding: 10px; gap: 2px; }
+.profile-menu a, .profile-menu > button { color: var(--ink); text-decoration: none; }
+.profile-menu kbd { margin-left: auto; font-size: 11px; }
+.pm-head { display: flex; align-items: center; gap: 12px; padding: 6px 8px 10px; }
+.pm-head > div { min-width: 0; } .pm-head b { display: block; font-size: 15px; }
+.pm-head small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-level { display: flex; align-items: center; gap: 8px; margin: 0 4px 4px; padding: 8px 10px; border-radius: 10px; background: var(--accent-bg); font-size: 13.5px; font-weight: 500; }
+.pm-level small { margin-left: auto; }
+.pm-sep { height: 1px; background: var(--line); margin: 6px 4px; }
+.pm-label { padding: 4px 10px 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 0 4px 4px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); }
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: none; padding: 7px 6px; border-radius: 9px; font-size: 13px; color: var(--muted); transition: background .2s, color .2s, box-shadow .2s; }
+.seg button:hover { color: var(--ink); }
+.seg button.on { background: var(--panel); color: var(--accent-ink); font-weight: 600; box-shadow: var(--sh-1); }
+.seg.big { margin: 16px 0 0; max-width: 420px; } .seg.big button { padding: 10px; font-size: 14px; }
+
+/* sidebar: XP card is the footer now */
+.side .level { margin-top: auto; }
+.top .menu { background: var(--panel); }
+@media (max-width: 800px) { .top { position: relative; z-index: 25; } .profile-menu { width: min(290px, calc(100vw - 32px)); } }

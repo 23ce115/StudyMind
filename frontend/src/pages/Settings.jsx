@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { api, auth, BASE, usingBackend } from "../api";
 import { getState, replaceState, resetState, useQuery } from "../lib/store";
 import { toast } from "../components/ui";
+import ThemePicker from "../components/ThemePicker";
 
 export default function Settings() {
   const { data: me } = useQuery(() => api.profile());
@@ -44,6 +45,11 @@ export default function Settings() {
       <h1>Settings</h1>
       <p className="muted lead">Signed in as {me.full}</p>
       <div className="settings">
+        <section className="panel appearance">
+          <h2>Appearance</h2>
+          <p className="muted" style={{ marginTop: 4 }}>Auto follows your device's light or dark setting.</p>
+          <ThemePicker big />
+        </section>
         <form className="panel" onSubmit={save}>
           <h2>Profile and goals</h2>
           <label className="lbl">
